@@ -66,12 +66,40 @@ My notebooks and exercises from Anthropic's [**Claude with the Anthropic API**](
 |---|---|
 | `001_thinking_complete.ipynb` | Extended thinking, updated for current models and the current SDK: adaptive thinking (`thinking: {"type": "adaptive", "display": "summarized"}`) controlled by `output_config.effort` instead of a fixed `budget_tokens` |
 | `02_images.ipynb` | Image support: sends a base64-encoded satellite image (`images/prop7.png`) with a step-by-step prompt that assesses wildfire risk from tree overhang and gives a 1–4 Fire Risk Rating |
+| `05_Code_Execution_And_Files_Api.ipynb` | Code execution and the Files API: uploads `streaming.csv`, has Claude analyze churn drivers in a sandboxed container, then downloads the chart it generates |
 
 **What the thinking notebook shows:** with `claude-haiku-5-5` at `"medium"` effort, the prompt "Write up a one paragraph guide to recursion" returned **0 thinking tokens** and only a text block. Adaptive thinking lets the model decide whether to think at all, and a simple prompt doesn't need it. A harder prompt or a higher `effort` (`"high"`, `"xhigh"`, `"max"`) is needed to see a `thinking` block.
 
 **What the images notebook shows:** for `prop7.png`, Claude found the L-shaped main residence in a forest clearing, estimated that roughly 25–30% of the roof is under overhanging branches, noted a continuous canopy and possible fuel ladders, and gave a **Fire Risk Rating of 3 (High Risk)**. It also flagged that the image is low-resolution and shadowed, so the rating should be confirmed with a ground-level inspection. `images/` holds the seven sample property images (`prop1.png`–`prop7.png`).
 
 Even though the call didn't turn thinking on, `claude-haiku-5-5` used **948 thinking tokens** and returned a thinking block with its text left empty. On this model thinking appears to be on by default, and the thinking text is hidden unless you set `display: "summarized"`.
+
+**What the code execution notebook shows:** Claude analyzed 500 streaming customers (38.6% churned) and saved its chart to `outputs/churn_drivers_summary.png`. Customers with 3–6 service contacts churned at 49%, against 25% for those with 0–2, and customers in the lowest viewing-hours quartile churned at 54%, against 22% in the highest. The models were only modestly predictive (cross-validated ROC-AUC of about 0.65), so the results point to patterns, not to which individual customers will leave.
+
+A run can generate more than one file, so `download_file()` saves each one under its own name. `chat()` also resumes when a long run stops with `pause_turn`, reusing the same container.
+
+### 07 · Model Context Protocol *(in progress)*
+`cli_project-nyyqxfy9/` is the course's MCP Chat project: a command-line chat app that connects Claude to a small document server over MCP.
+
+| File | What it does | Status |
+|---|---|---|
+| `mcp_server.py` | MCP server with six in-memory sample documents | `read_doc_contents` and `edit_document` tools done; resources and prompts still to do |
+| `mcp_client.py` | Client that the chat app uses to talk to the server | `list_tools()` and `call_tool()` done; prompts and resources still to do |
+| `main.py`, `core/` | The chat app itself | Provided by the course |
+
+The `@document` and `/command` shortcuts described in the project's README need the unfinished resources and prompts, so they don't work yet.
+
+To run it, you need Python 3.10–3.13 and a `.env` file that sets `ANTHROPIC_API_KEY` and `CLAUDE_MODEL`:
+
+```bash
+cd 07_model_context_protocol/cli_project-nyyqxfy9
+pip install uv
+python -m uv venv
+python -m uv pip install -e .
+python -m uv run main.py                    # start the chat app
+python -m uv run mcp_client.py              # list the server's tools
+python -m uv run mcp dev mcp_server.py      # test the server in the MCP Inspector (needs Node.js)
+```
 
 ## Notes on newer models and SDK versions
 The course was recorded against older models and an older `anthropic` SDK. A few course examples need changes to run today:
@@ -99,7 +127,7 @@ VOYAGE_API_KEY=...
 Each notebook calls `load_dotenv()`, which finds the `.env` file in the root folder. Then open any notebook with `jupyter lab`.
 
 ## Tech
-Python · Jupyter · Anthropic Python SDK · Voyage AI embeddings · BM25 · Reciprocal rank fusion · Extended/adaptive thinking
+Python · Jupyter · Anthropic Python SDK · Voyage AI embeddings · BM25 · Reciprocal rank fusion · Extended/adaptive thinking · Code execution and Files API · Model Context Protocol (MCP) · uv
 
 ## Changelog
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each commit.
