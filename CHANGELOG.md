@@ -2,6 +2,10 @@
 
 All notable changes to this repository are listed here, newest first.
 
+## Section 06 complete, 2026-12-22
+### Changed
+- README: marked section 06 (Features of Claude) complete, and added `03_pdf_support.ipynb` and `04_prompt_caching_in_action.ipynb`, which were missing from its table.
+
 ## README and changelog update, 2026-12-22
 ### Changed
 - README: added the code execution notebook and its churn results to section 06, added section 07 (Model Context Protocol) with file status and run instructions, and updated the tech list.
