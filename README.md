@@ -61,11 +61,13 @@ My notebooks and exercises from Anthropic's [**Claude with the Anthropic API**](
 
 **Voyage AI free tier:** without a payment method, Voyage allows 3 requests and 10K tokens per minute. The hybrid notebook adds every chunk with `retriever.add_documents([...])`, which embeds the whole report in **one** request instead of one request per chunk.
 
-### 06 · Features of Claude *(in progress)*
+### 06 · Features of Claude
 | Notebook | Lesson |
 |---|---|
 | `001_thinking_complete.ipynb` | Extended thinking, updated for current models and the current SDK: adaptive thinking (`thinking: {"type": "adaptive", "display": "summarized"}`) controlled by `output_config.effort` instead of a fixed `budget_tokens` |
 | `02_images.ipynb` | Image support: sends a base64-encoded satellite image (`images/prop7.png`) with a step-by-step prompt that assesses wildfire risk from tree overhang and gives a 1–4 Fire Risk Rating |
+| `03_pdf_support.ipynb` | Document blocks and citations: loads `earth.pdf`, then asks a question about a short plain-text article with citations turned on |
+| `04_prompt_caching_in_action.ipynb` | Prompt caching: puts cache breakpoints on the tool schemas and a long system prompt, so repeat requests reuse them (2,768 input tokens read from the cache in the saved run) |
 | `05_Code_Execution_And_Files_Api.ipynb` | Code execution and the Files API: uploads `streaming.csv`, has Claude analyze churn drivers in a sandboxed container, then downloads the chart it generates |
 
 **What the thinking notebook shows:** with `claude-haiku-5-5` at `"medium"` effort, the prompt "Write up a one paragraph guide to recursion" returned **0 thinking tokens** and only a text block. Adaptive thinking lets the model decide whether to think at all, and a simple prompt doesn't need it. A harder prompt or a higher `effort` (`"high"`, `"xhigh"`, `"max"`) is needed to see a `thinking` block.
