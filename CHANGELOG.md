@@ -2,6 +2,38 @@
 
 All notable changes to this repository are listed here, newest first.
 
+## README and changelog update, 2026-12-22
+### Changed
+- README: added the code execution notebook and its churn results to section 06, added section 07 (Model Context Protocol) with file status and run instructions, and updated the tech list.
+- CHANGELOG: added the Commit #8 and Commit #9 entries.
+
+## Commit #9 (`9946e0e`): MCP client tool calls, 2026-12-22
+### Added
+- `07_model_context_protocol/cli_project-nyyqxfy9/mcp_client.py`: implemented `list_tools()` and `call_tool()`, so the client can use the server's tools.
+
+### Changed
+- `mcp_client.py`: the test `main()` now lists the server's tools instead of doing nothing, and starts the server with `sys.executable` so it doesn't need `uv` on the PATH.
+- `mcp_client.py`: removed the `asyncio.set_event_loop_policy(...)` call, which is deprecated since Python 3.14 and set what is already the Windows default.
+- `mcp_server.py`: removed the TODO comments for the two finished tools.
+
+### Known issues
+- `edit_document` reports success even when `old_str` isn't in the document, and its error message says "Doc with in" instead of "Doc with id".
+- Still to do: the server's resources and prompts, and `list_prompts()`, `get_prompt()` and `read_resource()` in the client.
+
+## Commit #8 (`16cd780`): Code execution fixes and MCP project, 2026-12-22
+### Added
+- `07_model_context_protocol/cli_project-nyyqxfy9/`: the course's MCP Chat starter project, which starts section 07 (Model Context Protocol).
+  - `mcp_server.py`: wrote the `read_doc_contents` and `edit_document` tools.
+- `06-features-of-claude/outputs/churn_drivers_summary.png`: the chart Claude generated in the code execution notebook.
+
+### Fixed (in `06-features-of-claude/05_Code_Execution_And_Files_Api.ipynb`)
+- Every generated file was saved as `churn_analysis.png`, so a Python script Claude also produced overwrote the chart. `download_file()` now saves each file under its own name in `outputs/`, creating the folder if needed.
+- `chat()` and `add_user_message()` were never defined in the notebook, so it failed after a kernel restart. Both are now included.
+
+### Changed
+- `05_Code_Execution_And_Files_Api.ipynb`: `chat()` resumes after `pause_turn` in the same container, the results loop prints Claude's written analysis and any execution errors, and the last cell displays only image files.
+  - Result: 500 customers, 38.6% churned. Service contacts were the strongest signal (49% churn at 3–6 contacts, 25% at 0–2). Cross-validated ROC-AUC was about 0.65.
+
 ## Commit #6: Fix thinking argument in the images notebook, 2026-11-13
 ### Fixed
 - `06-features-of-claude/02_images.ipynb`: renamed the `chat()` argument `thinking_efforts` to `thinking_effort` so it matches the name used in the function body. `chat(..., thinking=True)` no longer raises a `NameError`. This resolves the known issue listed under Commit #5.
