@@ -108,7 +108,7 @@ python -m uv run mcp_client.py              # list the server's tools
 python -m uv run mcp dev mcp_server.py      # test the server in the MCP Inspector (needs Node.js)
 ```
 
-### 08 · Claude Code in Action *(in progress)*
+### 08 · Claude Code in Action
 `app_starter-d6m4umxy/` is a starter project for practicing with Claude Code: a small MCP server that gives AI assistants document tools.
 
 | File | What it does |

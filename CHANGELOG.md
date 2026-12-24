@@ -2,6 +2,10 @@
 
 All notable changes to this repository are listed here, newest first.
 
+## Section 08 complete, 2026-12-24
+### Changed
+- README: marked section 08 (Claude Code in Action) complete.
+
 ## Section 07 complete, 2026-12-24
 ### Changed
 - README: marked section 07 (Model Context Protocol) complete and added the `/summarize` command.
