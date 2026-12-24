@@ -29,7 +29,7 @@ This is an MCP server (`FastMCP`, named "docs") that exposes document tools to A
 - `tools/` holds plain Python functions with no MCP dependency, so tests import and call them directly without a server.
 - `main.py` creates the server and is the only place tools are registered, using `mcp.tool()(my_function)`. A function in `tools/` is not exposed to clients until it is imported and registered there.
 
-Currently only `add` is registered. `binary_document_to_markdown` in `tools/document.py` is an unregistered helper that wraps MarkItDown: it takes raw bytes and a file type (`"docx"` or `"pdf"`), not a file path. Only MarkItDown's `docx` and `pdf` extras are installed; other formats may need another extra in `pyproject.toml`.
+Currently `add` and `document_path_to_markdown` are registered. `document_path_to_markdown` in `tools/document.py` takes a file path, checks that the file is a valid PDF or DOCX, and converts it using `binary_document_to_markdown`, an unregistered helper that wraps MarkItDown. The helper takes raw bytes and a file type (`"docx"` or `"pdf"`), not a file path. Only MarkItDown's `docx` and `pdf` extras are installed; other formats may need another extra in `pyproject.toml`.
 
 Tests use real documents in `tests/fixtures/`.
 
