@@ -2,6 +2,19 @@
 
 All notable changes to this repository are listed here, newest first.
 
+## Section 08 complete, 2026-12-24
+### Changed
+- README: marked section 08 (Claude Code in Action) complete.
+
+## Section 07 complete, 2026-12-24
+### Changed
+- README: marked section 07 (Model Context Protocol) complete and added the `/summarize` command.
+- CHANGELOG: added the Commit #12 entry.
+
+## Commit #12 (`a73a5d8`): Summarize prompt, 2026-12-24
+### Added
+- `07_model_context_protocol/cli_project-nyyqxfy9/mcp_server.py`: a `summarize` prompt that asks Claude to read a document with `read_doc_contents` and reply with a short summary, without editing it. The chat app runs it with `/summarize <document>`. This was the last TODO in the MCP project.
+
 ## Fixes to `edit_document` and `CLAUDE.md`, 2026-12-24
 ### Fixed
 - `07_model_context_protocol/cli_project-nyyqxfy9/mcp_server.py`: `edit_document` now raises an error when `old_str` is empty or isn't in the document, and returns a confirmation when an edit works. Its "Doc with in" error message now says "Doc with id". This resolves the known issues listed under Commit #9.
@@ -40,7 +53,7 @@ All notable changes to this repository are listed here, newest first.
 
 ### Known issues
 - ~~`edit_document` still has the two problems listed under Commit #9.~~ Fixed later the same day.
-- Still to do: the server's summarize prompt.
+- ~~Still to do: the server's summarize prompt.~~ Done in Commit #12.
 
 ## Section 06 complete, 2026-12-22
 ### Changed
@@ -62,7 +75,7 @@ All notable changes to this repository are listed here, newest first.
 
 ### Known issues
 - ~~`edit_document` reports success even when `old_str` isn't in the document, and its error message says "Doc with in" instead of "Doc with id".~~ Fixed 2026-12-24.
-- ~~Still to do: the server's resources and prompts, and `list_prompts()`, `get_prompt()` and `read_resource()` in the client.~~ Done in Commit #10, except the summarize prompt.
+- ~~Still to do: the server's resources and prompts, and `list_prompts()`, `get_prompt()` and `read_resource()` in the client.~~ Done in Commit #10, except the summarize prompt, which was added in Commit #12.
 
 ## Commit #8 (`16cd780`): Code execution fixes and MCP project, 2026-12-22
 ### Added
