@@ -80,18 +80,19 @@ Even though the call didn't turn thinking on, `claude-haiku-5-5` used **948 thin
 
 A run can generate more than one file, so `download_file()` saves each one under its own name. `chat()` also resumes when a long run stops with `pause_turn`, reusing the same container.
 
-### 07 · Model Context Protocol *(in progress)*
+### 07 · Model Context Protocol
 `cli_project-nyyqxfy9/` is the course's MCP Chat project: a command-line chat app that connects Claude to a small document server over MCP.
 
 | File | What it does | Status |
 |---|---|---|
-| `mcp_server.py` | MCP server with six in-memory sample documents | Tools (`read_doc_contents`, `edit_document`), document resources and the `format` prompt done; a summarize prompt still to do |
+| `mcp_server.py` | MCP server with six in-memory sample documents | Done: tools (`read_doc_contents`, `edit_document`), document resources, and the `format` and `summarize` prompts |
 | `mcp_client.py` | Client that the chat app uses to talk to the server | Done: tools, prompts and resources |
 | `main.py`, `core/` | The chat app itself | Provided by the course |
 
 In the chat app:
 - `@report.pdf` adds that document's text to your question. Leave a space after the name, because the app looks for an exact match.
 - `/format plan.md` has Claude rewrite the document in markdown using the `edit_document` tool.
+- `/summarize report.pdf` has Claude read the document and reply with a short summary.
 
 Documents are kept in memory, so edits are lost when the app restarts.
 
