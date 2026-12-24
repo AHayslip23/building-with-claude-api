@@ -2,6 +2,11 @@
 
 All notable changes to this repository are listed here, newest first.
 
+## Fixes to `edit_document` and `CLAUDE.md`, 2026-12-24
+### Fixed
+- `07_model_context_protocol/cli_project-nyyqxfy9/mcp_server.py`: `edit_document` now raises an error when `old_str` is empty or isn't in the document, and returns a confirmation when an edit works. Its "Doc with in" error message now says "Doc with id". This resolves the known issues listed under Commit #9.
+- `08_claude_code_in_action/app_starter-d6m4umxy/CLAUDE.md`: now lists `document_path_to_markdown` as a registered tool.
+
 ## README and changelog update, 2026-12-24
 ### Changed
 - README: updated section 07 now that resources and the `format` prompt work, added section 08 (Claude Code in Action), and updated the tech list.
@@ -34,7 +39,7 @@ All notable changes to this repository are listed here, newest first.
 - The `format` prompt was missing its `f` prefix, so Claude received the literal text `{doc_id}` and asked for a real document ID.
 
 ### Known issues
-- `edit_document` still has the two problems listed under Commit #9.
+- ~~`edit_document` still has the two problems listed under Commit #9.~~ Fixed later the same day.
 - Still to do: the server's summarize prompt.
 
 ## Section 06 complete, 2026-12-22
@@ -56,7 +61,7 @@ All notable changes to this repository are listed here, newest first.
 - `mcp_server.py`: removed the TODO comments for the two finished tools.
 
 ### Known issues
-- `edit_document` reports success even when `old_str` isn't in the document, and its error message says "Doc with in" instead of "Doc with id".
+- ~~`edit_document` reports success even when `old_str` isn't in the document, and its error message says "Doc with in" instead of "Doc with id".~~ Fixed 2026-12-24.
 - ~~Still to do: the server's resources and prompts, and `list_prompts()`, `get_prompt()` and `read_resource()` in the client.~~ Done in Commit #10, except the summarize prompt.
 
 ## Commit #8 (`16cd780`): Code execution fixes and MCP project, 2026-12-22

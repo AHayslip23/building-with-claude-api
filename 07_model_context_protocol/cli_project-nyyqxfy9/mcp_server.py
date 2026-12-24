@@ -35,9 +35,12 @@ def edit_document(
     new_str: str = Field(description="The new text to insert the place of the old text")
 ):
     if doc_id not in docs:
-        raise ValueError(f"Doc with in {doc_id} not found")
+        raise ValueError(f"Doc with id {doc_id} not found")
+    if not old_str or old_str not in docs[doc_id]:
+        raise ValueError(f"Text to replace not found in {doc_id}")
 
     docs[doc_id] = docs[doc_id].replace(old_str, new_str)
+    return f"Updated {doc_id}"
 
 @mcp.resource(
     "docs://documents",
