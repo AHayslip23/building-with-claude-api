@@ -85,11 +85,15 @@ A run can generate more than one file, so `download_file()` saves each one under
 
 | File | What it does | Status |
 |---|---|---|
-| `mcp_server.py` | MCP server with six in-memory sample documents | `read_doc_contents` and `edit_document` tools done; resources and prompts still to do |
-| `mcp_client.py` | Client that the chat app uses to talk to the server | `list_tools()` and `call_tool()` done; prompts and resources still to do |
+| `mcp_server.py` | MCP server with six in-memory sample documents | Tools (`read_doc_contents`, `edit_document`), document resources and the `format` prompt done; a summarize prompt still to do |
+| `mcp_client.py` | Client that the chat app uses to talk to the server | Done: tools, prompts and resources |
 | `main.py`, `core/` | The chat app itself | Provided by the course |
 
-The `@document` and `/command` shortcuts described in the project's README need the unfinished resources and prompts, so they don't work yet.
+In the chat app:
+- `@report.pdf` adds that document's text to your question. Leave a space after the name, because the app looks for an exact match.
+- `/format plan.md` has Claude rewrite the document in markdown using the `edit_document` tool.
+
+Documents are kept in memory, so edits are lost when the app restarts.
 
 To run it, you need Python 3.10–3.13 and a `.env` file that sets `ANTHROPIC_API_KEY` and `CLAUDE_MODEL`:
 
@@ -101,6 +105,23 @@ python -m uv pip install -e .
 python -m uv run main.py                    # start the chat app
 python -m uv run mcp_client.py              # list the server's tools
 python -m uv run mcp dev mcp_server.py      # test the server in the MCP Inspector (needs Node.js)
+```
+
+### 08 · Claude Code in Action *(in progress)*
+`app_starter-d6m4umxy/` is a starter project for practicing with Claude Code: a small MCP server that gives AI assistants document tools.
+
+| File | What it does |
+|---|---|
+| `CLAUDE.md` | Project guide for Claude Code: commands, architecture and how to define MCP tools |
+| `main.py` | Creates the MCP server and registers its tools: `add` and `document_path_to_markdown` |
+| `tools/document.py` | `document_path_to_markdown` converts a PDF or Word (`.docx`) file to markdown with MarkItDown, and raises a clear error if the file is missing, unsupported, empty or corrupt |
+| `tests/test_document.py` | 16 pytest tests covering conversion, bad files and tool registration |
+
+To run the tests, you need Python 3.10–3.13 and uv:
+
+```bash
+cd 08_claude_code_in_action/app_starter-d6m4umxy
+uv run pytest
 ```
 
 ## Notes on newer models and SDK versions
@@ -129,7 +150,7 @@ VOYAGE_API_KEY=...
 Each notebook calls `load_dotenv()`, which finds the `.env` file in the root folder. Then open any notebook with `jupyter lab`.
 
 ## Tech
-Python · Jupyter · Anthropic Python SDK · Voyage AI embeddings · BM25 · Reciprocal rank fusion · Extended/adaptive thinking · Code execution and Files API · Model Context Protocol (MCP) · uv
+Python · Jupyter · Anthropic Python SDK · Voyage AI embeddings · BM25 · Reciprocal rank fusion · Extended/adaptive thinking · Code execution and Files API · Model Context Protocol (MCP) · Claude Code · MarkItDown · pytest · uv
 
 ## Changelog
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each commit.

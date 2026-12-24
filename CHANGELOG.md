@@ -2,6 +2,41 @@
 
 All notable changes to this repository are listed here, newest first.
 
+## README and changelog update, 2026-12-24
+### Changed
+- README: updated section 07 now that resources and the `format` prompt work, added section 08 (Claude Code in Action), and updated the tech list.
+- CHANGELOG: added the entries for the three commits below.
+
+## Commit #11 (`0e4b266`): Document conversion tool, 2026-12-24
+### Added
+- `08_claude_code_in_action/app_starter-d6m4umxy/tools/document.py`: `document_path_to_markdown`, a tool that converts a PDF or DOCX file on disk to markdown.
+  - Accepts upper- or lowercase file extensions.
+  - Raises an error for missing, unsupported, empty or corrupt files. MarkItDown can return a corrupt file as plain text, so the tool checks the file's contents first.
+- `tests/test_document.py`: tests for the new tool, bringing the total to 16, all passing.
+- `tests/fixtures/mcp_docs.md`: a markdown version of the sample document.
+
+### Changed
+- `main.py`: registered `document_path_to_markdown` with the MCP server.
+
+## Claude Code in Action starter app (`b000367`), 2026-12-24
+### Added
+- `08_claude_code_in_action/app_starter-d6m4umxy/`: the document tools MCP server starter project, which starts section 08 (Claude Code in Action).
+  - `CLAUDE.md`: a project guide for Claude Code covering commands, architecture, and how to define MCP tools.
+
+## Commit #10 (`ad5503e`): MCP resources and prompts, 2026-12-24
+### Added
+- `07_model_context_protocol/cli_project-nyyqxfy9/mcp_server.py`:
+  - Resources `docs://documents` (lists all document IDs) and `docs://documents/{doc_id}` (returns one document's text).
+  - A `format` prompt that asks Claude to rewrite a document in markdown.
+- `mcp_client.py`: implemented `list_prompts()`, `get_prompt()` and `read_resource()`, which finishes the client. The chat app's `@document` mentions and `/format` command now work.
+
+### Fixed (in `mcp_server.py` before committing)
+- The `format` prompt was missing its `f` prefix, so Claude received the literal text `{doc_id}` and asked for a real document ID.
+
+### Known issues
+- `edit_document` still has the two problems listed under Commit #9.
+- Still to do: the server's summarize prompt.
+
 ## Section 06 complete, 2026-12-22
 ### Changed
 - README: marked section 06 (Features of Claude) complete, and added `03_pdf_support.ipynb` and `04_prompt_caching_in_action.ipynb`, which were missing from its table.
@@ -22,7 +57,7 @@ All notable changes to this repository are listed here, newest first.
 
 ### Known issues
 - `edit_document` reports success even when `old_str` isn't in the document, and its error message says "Doc with in" instead of "Doc with id".
-- Still to do: the server's resources and prompts, and `list_prompts()`, `get_prompt()` and `read_resource()` in the client.
+- ~~Still to do: the server's resources and prompts, and `list_prompts()`, `get_prompt()` and `read_resource()` in the client.~~ Done in Commit #10, except the summarize prompt.
 
 ## Commit #8 (`16cd780`): Code execution fixes and MCP project, 2026-12-22
 ### Added
